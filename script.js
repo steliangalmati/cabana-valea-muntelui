@@ -135,6 +135,9 @@ document.addEventListener('DOMContentLoaded', function() {
     let images = [];
     let currentSlide = 0;
     let slideInterval;
+    let resumeTimeout;
+    const carouselContainer = document.querySelector('.carousel-container');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // Load images from the img directory
     async function loadImages() {
@@ -290,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Start automatic slideshow
     function startSlideshow() {
-        if (images.length <= 1) return;
+        if (images.length <= 1 || reducedMotion.matches || carouselContainer.matches(':hover') || carouselContainer.contains(document.activeElement)) return;
         
         clearInterval(slideInterval);
         slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
@@ -299,25 +302,34 @@ document.addEventListener('DOMContentLoaded', function() {
     // Stop automatic slideshow
     function stopSlideshow() {
         clearInterval(slideInterval);
+        clearTimeout(resumeTimeout);
     }
 
     // Event listeners
     nextBtn.addEventListener('click', () => {
         nextSlide();
         stopSlideshow();
-        setTimeout(startSlideshow, 10000); // Restart after 10 seconds
+        resumeTimeout = setTimeout(startSlideshow, 10000); // Restart after 10 seconds
     });
 
     prevBtn.addEventListener('click', () => {
         prevSlide();
         stopSlideshow();
-        setTimeout(startSlideshow, 10000); // Restart after 10 seconds
+        resumeTimeout = setTimeout(startSlideshow, 10000); // Restart after 10 seconds
     });
 
     // Pause slideshow on hover
-    carousel.addEventListener('mouseenter', stopSlideshow);
-    carousel.addEventListener('mouseleave', () => {
+    carouselContainer.addEventListener('mouseenter', stopSlideshow);
+    carouselContainer.addEventListener('mouseleave', () => {
         if (images.length > 1) startSlideshow();
+    });
+    carouselContainer.addEventListener('focusin', stopSlideshow);
+    carouselContainer.addEventListener('focusout', event => {
+        if (!carouselContainer.contains(event.relatedTarget)) startSlideshow();
+    });
+    reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) stopSlideshow();
+        else startSlideshow();
     });
 
     // Smooth scrolling for navigation links
@@ -331,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 window.scrollTo({
                     top: targetPosition,
-                    behavior: 'smooth'
+                    behavior: reducedMotion.matches ? 'auto' : 'smooth'
                 });
             }
         });
@@ -385,7 +397,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Close mobile menu on window resize (when switching to desktop)
         window.addEventListener('resize', function() {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth > 900) {
                 mobileMenu.classList.remove('active');
                 navMenu.classList.remove('active');
                 mobileMenu.setAttribute('aria-expanded', 'false');
