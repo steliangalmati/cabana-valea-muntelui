@@ -5,30 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cabana Valea Muntelui - Băișoara</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <div class="hero">
-            <div class="carousel-container">
-                <div class="carousel" id="carousel">
-                    <!-- Images will be loaded dynamically -->
-                </div>
-                <button class="carousel-btn prev" id="prevBtn">&lt;</button>
-                <button class="carousel-btn next" id="nextBtn">&gt;</button>
-            </div>
-        </div>
-    </header>
-
     <nav class="navbar">
         <div class="nav-container">
             <a href="#home" class="nav-brand" data-translate="heroTitle">Valea Muntelui</a>
-            <div class="nav-toggle" id="mobile-menu">
+            <button class="nav-toggle" id="mobile-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="#about" data-translate="navAbout" class="nav-link">Despre noi</a></li>
                 <li><a href="#facilities" data-translate="navFacilities" class="nav-link">Facilități</a></li>
@@ -40,9 +28,30 @@
         </div>
     </nav>
 
+    <header id="home">
+        <div class="hero">
+            <div class="carousel-container">
+                <div class="carousel" id="carousel"></div>
+                <div class="hero-shade"></div>
+                <div class="hero-content container">
+                    <p class="eyebrow hero-eyebrow" data-translate="heroEyebrow">BĂIȘOARA, CLUJ · ROMÂNIA</p>
+                    <h1 data-translate="heroTitle">Cabana Valea Muntelui</h1>
+                    <p class="hero-subtitle" data-translate="heroSubtitle">Relaxare perfectă în inima munților din Băișoara</p>
+                    <a href="#contact" class="hero-button" data-translate="reserveNow">Rezervă acum</a>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" id="prevBtn" aria-label="Previous photo">&#8249;</button>
+                    <button class="carousel-btn next" id="nextBtn" aria-label="Next photo">&#8250;</button>
+                </div>
+                <div class="hero-caption" data-translate="heroCaption">Un loc pentru a fi împreună, mai aproape de natură.</div>
+            </div>
+        </div>
+    </header>
+
     <main>
         <section id="about" class="section">
             <div class="container">
+                <p class="eyebrow" data-translate="aboutEyebrow">BINE AȚI VENIT</p>
                 <h2 data-translate="aboutTitle">Despre Cabana Valea Muntelui</h2>
                 <div class="about-grid">
                     <div class="about-text">
@@ -69,40 +78,41 @@
 
         <section id="facilities" class="section facilities-section">
             <div class="container">
+                <p class="eyebrow" data-translate="facilitiesEyebrow">TOT CE AI NEVOIE</p>
                 <h2 data-translate="facilitiesTitle">Facilități</h2>
                 <div class="facilities-grid">
                     <div class="facility-card">
-                        <div class="facility-icon">🍳</div>
+                        <div class="facility-icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></div>
                         <h3 data-translate="facility1Title">Bucătărie Completă</h3>
                         <p data-translate="facility1Desc">Bucătărie complet mobilată cu frigider, aparat de cafea, plită și mașină de spălat vase</p>
                     </div>
                     <div class="facility-card">
-                        <div class="facility-icon">🏊‍♀️</div>
+                        <div class="facility-icon" aria-hidden="true"><i class="fa-solid fa-water-ladder"></i></div>
                         <h3 data-translate="facility2Title">Piscină Încălzită</h3>
                         <p data-translate="facility2Desc">Piscină exterioară încălzită pentru relaxare în orice anotimp</p>
                     </div>
                     <div class="facility-card">
-                        <div class="facility-icon">🔥</div>
+                        <div class="facility-icon" aria-hidden="true"><i class="fa-solid fa-fire-burner"></i></div>
                         <h3 data-translate="facility3Title">Loc de Grătar</h3>
                         <p data-translate="facility3Desc">Zonă de grătar cu plită exterioară, chiuvetă și loc de luat masa</p>
                     </div>
                     <div class="facility-card">
-                        <div class="facility-icon">📶</div>
+                        <div class="facility-icon" aria-hidden="true"><i class="fa-solid fa-wifi"></i></div>
                         <h3 data-translate="facility4Title">WiFi Gratuit</h3>
                         <p data-translate="facility4Desc">Internet wireless de înaltă viteză în toată cabana (Starlink)</p>
                     </div>
                     <div class="facility-card">
-                        <div class="facility-icon">⛷️</div>
+                        <div class="facility-icon" aria-hidden="true"><i class="fa-solid fa-person-skiing"></i></div>
                         <h3 data-translate="facility5Title">Aproape de Pârtie</h3>
                         <p data-translate="facility5Desc">La doar 16 km de pârtia de schi din Băișoara</p>
                     </div>
                     <div class="facility-card">
-                        <div class="facility-icon">🛏️</div>
+                        <div class="facility-icon" aria-hidden="true"><i class="fa-solid fa-bed"></i></div>
                         <h3 data-translate="facility6Title">Capacitate Mare</h3>
                         <p data-translate="facility6Desc">Poate găzdui confortabil până la 12 persoane</p>
                     </div>
                     <div class="facility-card">
-                        <div class="facility-icon">🏞️</div>
+                        <div class="facility-icon" aria-hidden="true"><i class="fa-solid fa-water"></i></div>
                         <h3 data-translate="facility7Title">Pe malul raului</h3>
                         <p data-translate="facility7Desc">Acces direct la râul Ierța</p>
                     </div>
@@ -112,15 +122,16 @@
 
         <section id="location" class="section">
             <div class="container">
+                <p class="eyebrow" data-translate="locationEyebrow">ÎN INIMA NATURII</p>
                 <h2 data-translate="locationTitle">Locația</h2>
                 <div class="location-content">
                     <div class="location-info">
                         <h3 data-translate="locationSubtitle">Băișoara 309D, Cluj</h3>
                         <p data-translate="locationText">Cabana Valea Muntelui este situată în imediata proximitate a localități Băișoara din județul Cluj, într-un cadru natural de vis, la doar 16 km de pârtia de schi.</p>
-                        <a href="https://www.google.com/maps/place/Cabana+Valea+Muntelui/@46.5748796,23.4065623,17z/data=!4m6!3m5!1s0x47493fd0052a8a25:0x7ed7fb4e5117a763!8m2!3d46.5748759!4d23.4091372!16s%2Fg%2F11xsrxd8pd?entry=ttu&g_ep=EgoyMDI1MDgyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link" data-translate="viewOnMaps">Vezi pe Google Maps</a>
+                        <a href="https://www.google.com/maps/place/Cabana+Valea+Muntelui/@46.5748796,23.4065623,17z/data=!4m6!3m5!1s0x47493fd0052a8a25:0x7ed7fb4e5117a763!8m2!3d46.5748759!4d23.4091372!16s%2Fg%2F11xsrxd8pd?entry=ttu&g_ep=EgoyMDI1MDgyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="map-link" data-translate="viewOnMaps">Vezi pe Google Maps</a>
                     </div>
                     <div class="map-container">
-                        <iframe 
+                        <iframe title="Cabana Valea Muntelui on Google Maps" 
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2736.5234567890123!2d23.4065623!3d46.5748796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47493fd0052a8a25%3A0x7ed7fb4e5117a763!2sCabana%20Valea%20Muntelui!5e0!3m2!1sen!2sro!4v1693456789012!5m2!1sen!2sro" 
                             width="100%" 
                             height="400" 
@@ -136,6 +147,7 @@
 
         <section id="contact" class="section contact-section">
             <div class="container">
+                <p class="eyebrow" data-translate="contactEyebrow">PLANIFICĂ SEJURUL</p>
                 <h2 data-translate="contactTitle">Contact</h2>
                 <div class="contact-content">
                     <div class="contact-info">
@@ -173,10 +185,11 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2024 Cabana Valea Muntelui. Toate drepturile rezervate.</p>
+            <p>&copy; Cabana Valea Muntelui. Toate drepturile rezervate.</p>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"5d4309543b2297c01695bbd966caf461"})});</script>
 </body>
 </html>

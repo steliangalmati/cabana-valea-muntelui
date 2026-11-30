@@ -1,17 +1,7 @@
-# Directorul pentru Imagini
+# Directorul pentru imagini
 
-Adăugați imaginile cabanei în acest director pentru a fi afișate automat în carouselul de pe site.
+Imaginile din carousel sunt enumerate în lista `imageFiles` din `script.js`, în ordinea afișării. Pentru a adăuga, înlocui sau elimina o imagine, actualizați atât fișierele din acest director, cât și lista respectivă. Numele și extensia trebuie să corespundă exact.
 
-## Format imagini suportate:
-- JPG/JPEG
-- PNG  
-- WebP
-- GIF
+Carouselul folosește versiunile JPEG comprimate din `optimized/`. Fișierele originale sunt păstrate în acest director; când înlocuiți o fotografie, creați și o versiune comprimată și actualizați lista din `script.js`.
 
-## Nume de fișiere recomandate:
-- `1.jpg`, `2.jpg`, `3.jpg`, etc.
-- `image1.jpg`, `image2.jpg`, etc.  
-- `cabana1.jpg`, `cabana2.jpg`, etc.
-- Nume descriptive: `exterior.jpg`, `interior.jpg`, `piscina.jpg`, `bucatarie.jpg`, `dormitor.jpg`, `living.jpg`, `gratar.jpg`, `iarna.jpg`, `vara.jpg`, `mansarda.jpg`
-
-JavaScript-ul va încărca automat toate imaginile găsite și le va afișa în carouselul din header.
+Formate suportate: JPG/JPEG, PNG, WebP și GIF.

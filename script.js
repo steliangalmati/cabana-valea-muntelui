@@ -8,6 +8,12 @@ document.addEventListener('DOMContentLoaded', function() {
         en: {
             title: "Valea Muntelui Cabin - Băișoara",
             heroTitle: "Valea Muntelui Cabin",
+            heroEyebrow: "BĂIȘOARA, CLUJ · ROMANIA",
+            heroCaption: "A place to come together, closer to nature.",
+            aboutEyebrow: "WELCOME",
+            facilitiesEyebrow: "EVERYTHING YOU NEED",
+            locationEyebrow: "IN THE HEART OF NATURE",
+            contactEyebrow: "PLAN YOUR STAY",
             heroSubtitle: "Perfect relaxation in the heart of Băișoara mountains",
             reserveNow: "Reserve now",
             navHome: "Home",
@@ -55,6 +61,12 @@ document.addEventListener('DOMContentLoaded', function() {
         ro: {
             title: "Cabana Valea Muntelui - Băișoara",
             heroTitle: "Cabana Valea Muntelui",
+            heroEyebrow: "BĂIȘOARA, CLUJ · ROMÂNIA",
+            heroCaption: "Un loc pentru a fi împreună, mai aproape de natură.",
+            aboutEyebrow: "BINE AȚI VENIT",
+            facilitiesEyebrow: "TOT CE AI NEVOIE",
+            locationEyebrow: "ÎN INIMA NATURII",
+            contactEyebrow: "PLANIFICĂ SEJURUL",
             heroSubtitle: "Relaxare perfectă în inima munților din Băișoara",
             reserveNow: "Rezervă acum",
             navHome: "Acasă",
@@ -111,13 +123,17 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load images from the img directory
     async function loadImages() {
         try {
-            // Define the specific renamed images
+            // Keep this list in display order when adding or replacing photos.
             const imageFiles = [
-                'cabin_hero_01.png',
-                'mountain_view_02.png',
-                'interior_cozy_03.png',
-                'outdoor_space_04.png',
-                'winter_scene_05.png'
+                'optimized/01_cabin_hero.jpg',
+                'optimized/02_pool.jpg',
+                'optimized/03_kitchen.jpg',
+                'optimized/04_dining.jpg',
+                'optimized/05_bathroom.jpg',
+                'optimized/06_room.jpg',
+                'optimized/07_living_loft.jpg',
+                'optimized/08_grill_area.jpg',
+                'optimized/09_ciubar.jpg'
             ];
             
             const imagePromises = imageFiles.map(filename => 
@@ -260,6 +276,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function startSlideshow() {
         if (images.length <= 1) return;
         
+        clearInterval(slideInterval);
         slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
     }
 
@@ -329,6 +346,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mobileMenu.addEventListener('click', function() {
             mobileMenu.classList.toggle('active');
             navMenu.classList.toggle('active');
+            mobileMenu.setAttribute('aria-expanded', navMenu.classList.contains('active'));
         });
         
         // Close mobile menu when clicking on nav links
@@ -336,6 +354,7 @@ document.addEventListener('DOMContentLoaded', function() {
             link.addEventListener('click', function() {
                 mobileMenu.classList.remove('active');
                 navMenu.classList.remove('active');
+                mobileMenu.setAttribute('aria-expanded', 'false');
             });
         });
         
@@ -344,6 +363,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!mobileMenu.contains(e.target) && !navMenu.contains(e.target)) {
                 mobileMenu.classList.remove('active');
                 navMenu.classList.remove('active');
+                mobileMenu.setAttribute('aria-expanded', 'false');
             }
         });
         
@@ -352,6 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (window.innerWidth > 768) {
                 mobileMenu.classList.remove('active');
                 navMenu.classList.remove('active');
+                mobileMenu.setAttribute('aria-expanded', 'false');
             }
         });
     }
